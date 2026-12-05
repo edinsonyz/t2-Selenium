@@ -33,5 +33,11 @@ public class LoginSteps {
         Assertions.assertEquals(mensajeEsperado, mensajeActual);
     }
 
-
+    @Then("Se cierra la sesion del navegador")
+    public void cerrarSesionNavegador() {
+        if (GlobalSteps.driver != null) {
+            GlobalSteps.driver.quit();
+            GlobalSteps.driver = null;
+        }
+    }
 }
