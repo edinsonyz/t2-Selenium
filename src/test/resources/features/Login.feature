@@ -9,3 +9,8 @@ Feature: Login en Acme Bank
     Given Se navega a la pagina de Login
     When Se completa el formulario con el username "usuario_invalido" y el password "clave_incorrecta"
     Then Se verifica que el mensaje es "Credenciales inválidas"
+
+  Scenario: Escenario 3 - Campos vacios
+    Given Se navega a la pagina de Login
+    When Se completa el formulario con el username "" y el password ""
+    Then Se verifica que el mensaje es "Todos los campos son obligatorios"
