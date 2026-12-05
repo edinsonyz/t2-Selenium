@@ -13,4 +13,4 @@ Feature: Login en Acme Bank
   Scenario: Escenario 3 - Campos vacios
     Given Se navega a la pagina de Login
     When Se completa el formulario con el username "" y el password ""
-    Then Se verifica que el mensaje es "Todos los campos son obligatorios"
+    Then Se verifica que el mensaje es "Todos los campos son obligatorioss"
