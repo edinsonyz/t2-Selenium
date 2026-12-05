@@ -13,10 +13,8 @@ public class LoginSteps {
 
     @Given("Se navega a la pagina de Login")
     public void navegarPagina() {
-        Path htmlPath = Paths.get("src/test/resources/login_acmebank.html").toAbsolutePath();
-        GlobalSteps.driver.get(htmlPath.toUri().toString());
+        GlobalSteps.driver.get("file:///D:/t2/login_acmebank.html");
     }
-
     @When("Se completa el formulario con el username {string} y el password {string}")
     public void completarFormulario(String username, String password) {
         // escribir el username en el input
