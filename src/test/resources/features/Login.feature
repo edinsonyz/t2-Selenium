@@ -8,4 +8,4 @@ Feature: Login en Acme Bank
   Scenario: Escenario 2 - Credenciales invalidas
     Given Se navega a la pagina de Login
     When Se completa el formulario con el username "usuario_invalido" y el password "clave_incorrecta"
-    Then Se verifica que el mensaje 0es "Credenciales inválidas"
+    Then Se verifica que el mensaje es "Credenciales inválidas"
