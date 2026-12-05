@@ -11,11 +11,6 @@ import java.nio.file.Paths;
 
 public class LoginSteps {
 
-    private final By usernameInput = By.id("username");
-    private final By passwordInput = By.id("password");
-    private final By loginButton   = By.id("loginBtn");
-    private final By messageBox    = By.id("mensaje");
-
     @Given("Se navega a la pagina de Login")
     public void navegarPagina() {
         Path htmlPath = Paths.get("src/test/resources/login_acmebank.html").toAbsolutePath();
@@ -24,21 +19,19 @@ public class LoginSteps {
 
     @When("Se completa el formulario con el username {string} y el password {string}")
     public void completarFormulario(String username, String password) {
-        GlobalSteps.driver.findElement(usernameInput).clear();
-        GlobalSteps.driver.findElement(usernameInput).sendKeys(username);
+        // escribir el username en el input
+        GlobalSteps.driver.findElement(By.id("username")).sendKeys(username);
 
-        GlobalSteps.driver.findElement(passwordInput).clear();
-        GlobalSteps.driver.findElement(passwordInput).sendKeys(password);
-    }
+        // escribir el password en el input
+        GlobalSteps.driver.findElement(By.id("password")).sendKeys(password);
 
-    @When("Se hace clic en Login")
-    public void clicEnLogin() {
-        GlobalSteps.driver.findElement(loginButton).click();
+        // hacer clic en el botón
+        GlobalSteps.driver.findElement(By.id("loginBtn")).click();
     }
 
     @Then("Se verifica que el mensaje es {string}")
     public void verificarMensaje(String mensajeEsperado) {
-        String mensajeActual = GlobalSteps.driver.findElement(messageBox).getText().trim();
+        String mensajeActual = GlobalSteps.driver.findElement(By.id("mensaje")).getText();
         Assertions.assertEquals(mensajeEsperado, mensajeActual);
     }
 }
